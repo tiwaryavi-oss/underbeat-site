@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>underbeat — coming soon</title>
+<meta name="description" content="every chat has a beat underneath. underbeat reads your whole chat with one person and shows you what's really going on between you. coming soon.">
+<meta property="og:title" content="underbeat — coming soon">
+<meta property="og:description" content="the writing stops. the beat does not. coming soon.">
+<meta property="og:image" content="https://underbeat.ai/og.png">
+<meta property="og:url" content="https://underbeat.ai/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fafafb">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+  :root { --ink: #141414; --paper: #fafafb; --lime: #C8F53A; --magenta: #E01CD0; --blue: #3e6bff; --orange: #ff7b33; color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--paper); color: var(--ink); font-family: 'DM Mono', ui-monospace, monospace; }
+  main { min-height: 100%; max-width: 1040px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) clamp(20px, 6vw, 72px) max(28px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: clamp(24px, 4vh, 44px); }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand svg { width: clamp(72px, 12vw, 120px); height: auto; }
+  .word { display: flex; align-items: baseline; line-height: 1; }
+  .word .u { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: clamp(34px, 6vw, 52px); letter-spacing: -0.04em; }
+  .word .b { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: clamp(40px, 7vw, 62px); color: var(--lime); -webkit-text-stroke: 1.6px var(--ink); }
+  .pill { align-self: flex-start; background: var(--lime); border: 4px solid var(--ink); border-radius: 999px; padding: 10px 24px; font-weight: 500; font-size: clamp(15px, 2.2vw, 20px); letter-spacing: 0.04em; }
+  h1 { margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: clamp(48px, 9vw, 96px); line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance; max-width: 14ch; }
+  h1 em { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
+  p { margin: 0; font-size: clamp(17px, 2.4vw, 22px); line-height: 1.6; max-width: 40ch; }
+  .doors { display: flex; flex-wrap: wrap; gap: 12px; }
+  .doors span { border: 4px solid var(--ink); border-radius: 999px; padding: 9px 20px; font-weight: 500; font-size: clamp(14px, 2vw, 18px); }
+  .d1 { background: var(--blue); color: #fff; } .d2 { background: var(--lime); } .d3 { background: var(--orange); }
+  .foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; font-size: 14px; }
+  .foot svg { width: clamp(130px, 20vw, 180px); height: auto; }
+  .tag { margin-top: -8px; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: clamp(24px, 3.6vw, 36px); line-height: 1.2; }
+  /* the mark: the typing dots stop, the beat draws in and keeps going (72 bpm) */
+  .mark { overflow: visible; }
+  .mark .bub { transform-box: view-box; transform-origin: 130px 100px; animation: throb .833s ease-in-out 2.3s infinite; }
+  .mark .dot { transform-box: fill-box; transform-origin: center; animation: hop .5s ease-in-out 0s 3; }
+  .mark .d2 { animation-delay: .12s; } .mark .d3 { animation-delay: .24s; }
+  .mark .dots { animation: gone .35s ease-in 1.45s both; }
+  .mark .line { stroke-dasharray: 340; stroke-dashoffset: 340; animation: draw .7s ease-out 1.7s forwards; }
+  .mark .glow { stroke-dasharray: 46 420; stroke-dashoffset: 46; opacity: 0; animation: run 1.666s linear 2.3s infinite; }
+  @keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  @keyframes gone { to { opacity: 0; } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes throb { 0%, 100% { transform: scale(1); } 18% { transform: scale(1.07); } 36% { transform: scale(.985); } 52% { transform: scale(1.03); } 70% { transform: scale(1); } }
+  @keyframes run { 0% { stroke-dashoffset: 46; opacity: 1; } 100% { stroke-dashoffset: -340; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .mark .bub, .mark .dot, .mark .glow { animation: none; }
+    .mark .dots { animation: none; opacity: 0; }
+    .mark .line { animation: none; stroke-dashoffset: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand" aria-label="underbeat">
+    <svg class="mark" viewBox="0 0 260 200" aria-hidden="true">
+      <g class="bub">
+        <path d="M62 150 L40 190 L108 152 Z" fill="#E01CD0" stroke="#141414" stroke-width="7" stroke-linejoin="round"/>
+        <rect x="14" y="20" width="232" height="136" rx="56" fill="#E01CD0" stroke="#141414" stroke-width="7"/>
+        <g class="dots">
+          <circle class="dot" cx="104" cy="88" r="11" fill="#141414"/>
+          <circle class="dot d2" cx="131" cy="88" r="11" fill="#141414"/>
+          <circle class="dot d3" cx="158" cy="88" r="11" fill="#141414"/>
+        </g>
+        <path class="line" d="M44 82 L112 82 L124 40 L138 122 L150 70 L158 82 L216 82" fill="none" stroke="#141414" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="glow" d="M44 82 L112 82 L124 40 L138 122 L150 70 L158 82 L216 82" fill="none" stroke="#C8F53A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
+    <div class="word"><span class="u">under</span><span class="b">beat</span></div>
+  </div>
+
+  <div class="tag">the writing stops. the beat does not.</div>
+
+  <div class="pill">coming soon</div>
+
+  <h1>every chat has a beat <em>underneath</em></h1>
+
+  <p>underbeat reads your whole chat with one person and shows you what's really going on between you.</p>
+
+  <div class="doors" aria-label="three kinds of reads">
+    <span class="d1">still talking</span><span class="d2">together</span><span class="d3">already over</span>
+  </div>
+
+  <div class="foot">
+    <div>© 2026 underbeat · 18+</div>
+    <svg viewBox="0 0 220 180" role="img" aria-label="two blob faces leaning together">
+      <path d="M150 40c26 0 44 22 44 52s-16 62-46 62c-28 0-44-24-44-56 0-34 18-58 46-58z" fill="#ff7b33" stroke="#141414" stroke-width="5"/>
+      <circle cx="140" cy="86" r="7" fill="#141414"/><circle cx="166" cy="86" r="7" fill="#141414"/>
+      <path d="M138 112c8 8 22 8 30 0" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+      <path d="M64 30c28 0 46 24 46 58 0 32-16 58-46 58S22 118 22 86 36 30 64 30z" fill="#3e6bff" stroke="#141414" stroke-width="5"/>
+      <circle cx="52" cy="80" r="7" fill="#141414"/><circle cx="78" cy="80" r="7" fill="#141414"/>
+      <path d="M50 104c8 9 24 9 32 0" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+      <path d="M108 66l6 10-6 10 12-8z" fill="#C8F53A" stroke="#141414" stroke-width="3"/>
+    </svg>
+  </div>
+</main>
+</body>
+</html>
