@@ -512,8 +512,16 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
     var d = v.replace(/[\s\-().]/g, '');
     var kind = /^\S+@\S+\.\S+$/.test(v) ? 'email' : (/^(\+91|91|0)?[6-9]\d{9}$/.test(d) || /^\+\d{8,15}$/.test(d)) ? 'phone' : '';
     if (!kind) { note.textContent = "that doesn't look like an email or a phone number. check it and try again."; return; }
-    note.textContent = window.UB_SIGNUP ? '' : 'this is a preview. sign-ups switch on when the page goes live.';
-    if (window.UB_SIGNUP) window.UB_SIGNUP(kind === 'phone' ? d : v, note, kind);
+    var btn = document.getElementById('early-submit');
+    if (btn.disabled) return;
+    btn.disabled = true; note.textContent = 'one sec…';
+    var body = new URLSearchParams();
+    body.append('entry.2092335849', kind === 'phone' ? d : v);
+    body.append('entry.1374823327', kind);
+    fetch('https://docs.google.com/forms/d/e/1FAIpQLSfd7SsEI-yyUgGJJ8EIc6yIlVUh7TMSBCRCPVfQFWMlKKJCMg/formResponse', { method: 'POST', mode: 'no-cors', body: body })
+      .then(function () { note.textContent = "you're in. we'll tell you the day it's live."; form.reset(); })
+      .catch(function () { note.textContent = "that didn't go through. check your connection and try again."; })
+      .then(function () { btn.disabled = false; });
   });
 })();
 </script>
