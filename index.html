@@ -205,6 +205,23 @@ em { font-family: var(--serif); font-weight: 400; font-style: italic; letter-spa
 .trust h2 em { color: var(--lime); }
 .trust p { margin-top: 22px; font-size: 17px; max-width: 46ch; opacity: .85; }
 
+/* your chat stays yours: four plain promises, each one true in the code today */
+.private { background: var(--night); color: var(--cream); }
+.private .wrap { padding-block: clamp(48px, 7vw, 104px); }
+.private h2 { font-size: clamp(46px, 8vw, 120px); max-width: 14ch; }
+.private h2 em { color: var(--lime); }
+.private .lede { margin-top: 18px; font-size: clamp(17px, 1.9vw, 22px); max-width: 38ch; opacity: .9; }
+.locks { list-style: none; padding: 0; margin-top: clamp(30px, 4.4vw, 56px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.lock { min-width: 0; border: 4px solid var(--lime); border-radius: 22px; padding: 20px 22px 22px; box-shadow: 7px 7px 0 var(--pink); }
+.lock:nth-child(2) { box-shadow: 7px 7px 0 var(--blue); } .lock:nth-child(3) { box-shadow: 7px 7px 0 var(--orange); } .lock:nth-child(4) { box-shadow: 7px 7px 0 var(--magenta); }
+.lock .k { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3vw, 38px); letter-spacing: -0.035em; line-height: 1; color: var(--lime); }
+.lock .k svg { width: 26px; height: 26px; flex: none; }
+.lock p { margin-top: 12px; font-size: 16.5px; line-height: 1.5; max-width: 40ch; }
+.swap { display: inline-flex; gap: 6px; vertical-align: middle; }
+.swap span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-family: var(--display); font-weight: 800; font-size: 15px; color: var(--ink); }
+.swap span:first-child { background: var(--blue); color: #fff; } .swap span:last-child { background: var(--orange); }
+.private .fine { margin-top: 26px; font-size: 13.5px; opacity: .7; max-width: 70ch; }
+
 .early { background: var(--magenta); }
 .early .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; align-items: end; padding-block: clamp(44px, 7vw, 96px); }
 .early h2 { font-size: clamp(60px, 11vw, 160px); }
@@ -230,6 +247,7 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
   .door h2 { font-size: clamp(56px, 16.5vw, 110px); }
   .rowi { grid-template-columns: minmax(0, 1fr); }
   .trio { grid-template-columns: minmax(0, 1fr); }
+  .locks { grid-template-columns: minmax(0, 1fr); }
   .steps { grid-template-columns: minmax(0, 1fr); }
   .early .wrap { grid-template-columns: minmax(0, 1fr); }
 }
@@ -448,11 +466,25 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-cont
   </div>
 </section>
 
+<section class="private band" id="private">
+  <div class="wrap">
+    <p class="eyebrow rv">private, even from the AI</p>
+    <h2 class="rv">your chat stays <em>yours.</em></h2>
+    <p class="lede rv d1">two AIs from two different companies work on your read. here is what they get, and what they never get.</p>
+    <ul class="locks">
+      <li class="lock rv"><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" fill="#C8F53A" stroke="#141414" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#C8F53A" stroke-width="2.6" stroke-linecap="round"/></svg>names out</span><p>before any AI reads a line, your two names are swapped for <span class="swap" aria-label="A and B"><span>A</span><span>B</span></span></p></li>
+      <li class="lock rv d1"><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" fill="#C8F53A" stroke="#141414" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#C8F53A" stroke-width="2.6" stroke-linecap="round"/></svg>nothing else attached</span><p>there is no account. no email and no phone number go with your chat to either AI. to them, you two are only ever A and B.</p></li>
+      <li class="lock rv"><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" fill="#C8F53A" stroke="#141414" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#C8F53A" stroke-width="2.6" stroke-linecap="round"/></svg>never trained on</span><p>both AI companies say chats sent to them this way are not used to train their AI, and are deleted from their side within 30 days.</p></li>
+      <li class="lock rv d1"><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3" fill="#C8F53A" stroke="#141414" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#C8F53A" stroke-width="2.6" stroke-linecap="round"/></svg>gone after your read</span><p>your chat travels over an encrypted connection and is deleted once your read is done. the few lines kept as proof are encrypted and locked to you.</p></li>
+    </ul>
+  </div>
+</section>
+
 <section class="early band" id="early">
   <div class="wrap">
     <div>
       <h2>be first <em>in</em></h2>
-      <p class="lede">we're opening soon. leave your email or your number and we'll tell you the day it's live.</p>
+      <p class="lede">we're opening soon. leave your email or your number and we'll tell you the day it's live. we use it for nothing else.</p>
     </div>
     <form id="early-form" novalidate>
       <label for="early-email">your email or phone number</label>
